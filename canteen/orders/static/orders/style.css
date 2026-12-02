@@ -1,0 +1,132 @@
+:root {
+  --ink: #1f2933;
+  --muted: #6b7785;
+  --line: #e4e7eb;
+  --accent: #2f6f4e;
+  --done-bg: #e3f5ea;
+  --done-fg: #1e6b3f;
+  --pending-bg: #fdf0e3;
+  --pending-fg: #a45a12;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 2.5rem 1.25rem;
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  color: var(--ink);
+  background: #f5f7f6;
+}
+
+.card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem 2rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(31, 41, 51, 0.06);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: #f8faf9;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.stat span {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th, td {
+  padding: 0.65rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  border-bottom-width: 2px;
+}
+
+tbody tr:hover { background: #fafcfb; }
+
+.num { text-align: right; }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.badge.done { color: var(--done-fg); background: var(--done-bg); }
+.badge.pending { color: var(--pending-fg); background: var(--pending-bg); }
+
+button {
+  padding: 0.32rem 0.7rem;
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--accent);
+  background: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover { color: #fff; background: var(--accent); }
+
+.empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+code {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.85em;
+  background: #eef1f0;
+  border-radius: 5px;
+}

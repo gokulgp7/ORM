@@ -1,0 +1,57 @@
+[
+  {
+    "model": "orders.foodorder",
+    "pk": 1,
+    "fields": {
+      "customer_name": "Arun",
+      "food_item": "Pizza",
+      "quantity": 2,
+      "price": 250,
+      "is_delivered": true
+    }
+  },
+  {
+    "model": "orders.foodorder",
+    "pk": 2,
+    "fields": {
+      "customer_name": "Priya",
+      "food_item": "Burger",
+      "quantity": 1,
+      "price": 120,
+      "is_delivered": false
+    }
+  },
+  {
+    "model": "orders.foodorder",
+    "pk": 3,
+    "fields": {
+      "customer_name": "Karthik",
+      "food_item": "Sandwich",
+      "quantity": 3,
+      "price": 180,
+      "is_delivered": true
+    }
+  },
+  {
+    "model": "orders.foodorder",
+    "pk": 4,
+    "fields": {
+      "customer_name": "Divya",
+      "food_item": "Pizza",
+      "quantity": 1,
+      "price": 125,
+      "is_delivered": false
+    }
+  },
+  {
+    "model": "orders.foodorder",
+    "pk": 5,
+    "fields": {
+      "customer_name": "Sanjay",
+      "food_item": "French Fries",
+      "quantity": 2,
+      "price": 160,
+      "is_delivered": false
+    }
+  }
+]

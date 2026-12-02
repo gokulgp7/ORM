@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Canteen &ndash; Food Order Tracker</title>
+  <link rel="stylesheet" href="{% static 'orders/style.css' %}">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>College Canteen</h1>
+      <p class="subtitle">Food Order Tracker &middot; powered by the Django ORM</p>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><span>{{ total_orders }}</span>Total orders</div>
+      <div class="stat"><span>{{ delivered_count }}</span>Delivered</div>
+      <div class="stat"><span>{{ pending_count }}</span>Pending</div>
+      <div class="stat"><span>&#8377;{{ total_revenue }}</span>Total revenue</div>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Customer</th>
+          <th>Food Item</th>
+          <th class="num">Qty</th>
+          <th class="num">Price (&#8377;)</th>
+          <th class="num">Amount (&#8377;)</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ order.customer_name }}</td>
+            <td>{{ order.food_item }}</td>
+            <td class="num">{{ order.quantity }}</td>
+            <td class="num">{{ order.price }}</td>
+            <td class="num">{{ order.total_amount }}</td>
+            <td>
+              {% if order.is_delivered %}
+                <span class="badge done">Delivered</span>
+              {% else %}
+                <span class="badge pending">Pending</span>
+              {% endif %}
+            </td>
+            <td>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="order_id" value="{{ order.id }}">
+                <button type="submit">Mark {% if order.is_delivered %}pending{% else %}delivered{% endif %}</button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="empty">No orders yet. Run <code>python manage.py seed_orders</code>.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
